@@ -1,0 +1,25 @@
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Dependências
+node_modules/
+
+# Builds
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Arquivos temporários
+.DS_Store
+Thumbs.db
+
+# Backups e arquivos temporários de migração
+/backend-alteracoes.patch
+/backend-backup-completo.tar.gz
+/backend-historico-temp/
+/backend/backend-historico.bundle
