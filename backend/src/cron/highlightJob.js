@@ -1,6 +1,12 @@
 // Tarefa agendada para destacar profissional do dia
 import cron from "node-cron";
 import { createHighlightNews } from "../services/newsService.js";
+import { runDailyHighlight } from "../controllers/highlightController.js";
+
+cron.schedule("0 0 * * *", async () => {
+  console.log("⏳ Executando HighlightJob (Profissional do dia)...");
+  await runDailyHighlight();
+});
 
 /**
  * Agendamento do job de destaque:

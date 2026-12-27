@@ -29,25 +29,29 @@ export const createNews = async (req, res) => {
   try {
     const { title, content, highlightUserId } = req.body;
 
-    // ⚡ Garantir que createdBy seja obrigatório no banco
-    if (!req.user || !req.user._id) {
+    // ⚡ Validar se é admin
+    if (!req.user || req.user.role !== "admin") {
       return res
-        .status(401)
-        .json({ message: "Usuário não autenticado para criar notícia." });
+        .status(403)
+        .json({ message: "Apenas administradores podem criar notícias." });
     }
 
     const news = await News.create({
       title,
       content,
       highlightUser: highlightUserId,
-      createdBy: req.user?._id,
+      createdBy: req.user._id,
     });
 
     res.status(201).json({
-      _id: news._id,
-      title: news.title,
-      content: news.content,
-      publishedAt: dayjs(news.createdAt).format("DD/MM/YYYY HH:mm:ss"),
+      success: true,
+      message: "Notícia criada com sucesso!",
+      news: {
+        _id: news._id,
+        title: news.title,
+        content: news.content,
+        publishedAt: dayjs(news.createdAt).format("DD/MM/YYYY HH:mm:ss"),
+      },
     });
   } catch (error) {
     res
@@ -77,6 +81,30 @@ export const updateNews = async (req, res) => {
     res
       .status(500)
       .json({ message: "Erro ao atualizar notícia.", error: error.message });
+  }
+};
+
+// Buscar notícia por ID
+export const getNewsById = async (req, res) => {
+  try {
+    const news = await News.findById(req.params.id);
+
+    if (!news) {
+      return res.status(404).json({ message: "Notícia não encontrada." });
+    }
+
+    res.json({
+      _id: news._id,
+      title: news.title,
+      content: news.content,
+      highlightUser: news.highlightUser,
+      publishedAt: dayjs(news.createdAt).format("DD/MM/YYYY HH:mm:ss"),
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: "Erro ao obter notícia.",
+      error: error.message,
+    });
   }
 };
 

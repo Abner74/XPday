@@ -35,11 +35,14 @@ export const protect = async (req, res, next) => {
       // Busca o usuário no banco
       req.user = await User.findById(decoded.id).select("-password");
 
-      // ⚡ Se usuário não existir, nega acesso
+      // ⚠️ tratamento para token de usuário deletado
       if (!req.user) {
         return res
           .status(401)
-          .json({ message: "Usuário não encontrado, acesso negado." });
+          .json({
+            message:
+              "Usuário não encontrado ou token vinculado a conta inexistente.",
+          });
       }
     } else {
       return res

@@ -6,10 +6,12 @@ const taskSchema = new mongoose.Schema(
     title: {
       type: String,
       required: [true, "O titulo da tarefa é obrigatório."],
+      trim: true,
     },
     description: {
       type: String,
       required: [true, "A descrição é obrigatória."],
+      trim: true,
     },
     price: {
       type: Number,
@@ -22,12 +24,12 @@ const taskSchema = new mongoose.Schema(
     status: {
       type: String,
       enum: ["aberta", "em andamento", "concluida", "pendente", "cancelada"],
-      dafault: "aberta",
+      default: "aberta",
     },
     createdBy: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
-      default: null, // profissional designado
+      default: null, // Empresa criou a tarefa
     },
   },
   {

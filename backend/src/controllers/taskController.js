@@ -4,7 +4,7 @@ import Task from "../models/Task.js";
 // Criar tarefa (empresa)
 export const createTask = async (req, res) => {
   try {
-    const { title, decription, price, dueDate } = req.body;
+    const { title, description, price, dueDate } = req.body;
 
     //Validar se é empresa
     if (req.user.role !== "empresa")
@@ -14,7 +14,7 @@ export const createTask = async (req, res) => {
 
     const task = await Task.create({
       title,
-      decription,
+      description,
       price,
       dueDate,
       createdBy: req.user._id,
@@ -56,6 +56,7 @@ export const getTaskById = async (req, res) => {
 
 // Atualizar tarefa
 export const updateTask = async (req, res) => {
+  console.log("Atualizando tarefa...");
   try {
     const task = await Task.findById(req.params.id);
     if (!task)
@@ -68,6 +69,7 @@ export const updateTask = async (req, res) => {
     task.title = req.body.title || task.title;
     task.description = req.body.description || task.description;
     task.price = req.body.price || task.price;
+    task.status = req.body.status || task.status;
     task.dueDate = req.body.dueDate || task.dueDate;
 
     const updatedTask = await task.save();
@@ -89,7 +91,7 @@ export const deleteTask = async (req, res) => {
     if (task.createdBy.toString() !== req.user._id.toString())
       return res.status(403).json({ message: "Acesso negado" });
 
-    await task.remove();
+    await task.deleteOne();
     res.json({ message: "Tarefa deletada com sucesso." });
   } catch (error) {
     res

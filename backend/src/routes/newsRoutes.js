@@ -1,27 +1,30 @@
 import express from "express";
-import { protect } from "../middlewares/authMiddleware.js";
+import { protect, adminOnly } from "../middlewares/authMiddleware.js";
 import {
   getNews,
   createNews,
   updateNews,
   deleteNews,
+  getNewsById,
 } from "../controllers/newsController.js";
 
 const router = express.Router();
 
-// Rotas protegidas
-router.use(protect);
-
-// Obter todas as notícias
+// ----------------------------
+// 📌 Rotas públicas
+// ----------------------------
 router.get("/", getNews);
-
-// Criar notícia (somente admin/plataforma, validar no controller)
-router.post("/", createNews);
-
+// buscar noticia por id (apenas admin)
+router.get("/:id", getNewsById);
+// ----------------------------
+// 📌 Rotas apenas Admin
+// ----------------------------
+// Criar notícia
+router.post("/", protect, adminOnly, createNews);
 // Atualizar notícia
-router.put("/:id", updateNews);
+router.put("/:id", protect, adminOnly, updateNews);
 
 // Deletar notícia
-router.delete("/:id", deleteNews);
+router.delete("/:id", protect, adminOnly, deleteNews);
 
 export default router;

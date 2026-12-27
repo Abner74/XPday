@@ -5,6 +5,7 @@ import {
   updateUserProfile,
   getAllUsers,
   getUserById,
+  deleteUser,
 } from "../controllers/userController.js";
 
 const router = express.Router();
@@ -23,5 +24,8 @@ router.put("/profile", updateUserProfile);
 
 // rota para pegar um usuário por id (apenas admin)
 router.get("/:id", adminOnly, getUserById);
+
+// rota para deletar um usuário (apenas admin)
+router.delete("/:id", adminOnly, deleteUser);
 
 export default router;

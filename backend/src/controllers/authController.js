@@ -65,3 +65,31 @@ export const loginUser = async (req, res) => {
     res.status(500).json({ message: "Erro no login.", error });
   }
 };
+
+// 🔎 Verificar se o token jwt ainda é válido
+export const checkToken = async (req, res) => {
+  try {
+    // req.user é preenchido pelo middleware "protect"
+    const user = req.user;
+    if (!user) {
+      return res.status(401).json({ message: "Token inválido ou expirado." });
+    }
+
+    res.status(200).json({
+      success: true,
+      message: "Token válido.",
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+      },
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: "Erro ao verificar token.",
+      error: error.message,
+    });
+  }
+};
